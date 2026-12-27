@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كأس لغتي</title>
+<meta name="claude:search" content="مسابقة لغة عربية للصف الثالث الابتدائي. يكتب الطالب اسمه ويجيب عن ثلاثين سؤالًا في الأساليب والظواهر اللغوية والنحو، ثم تظهر نتيجته مع كأس.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f1ee;--card:#fff;--ink:#153d36;--line:#b9d6ce;--btn:#146c5c;--on:#fff;--sun:#f4b400;--ok:#cdeecb;--no:#ffd5d0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f2a25;--card:#173a33;--ink:#eef7f4;--line:#346056;--btn:#f4b400;--on:#173a33;--ok:#24603a;--no:#743730}}
+:root[data-theme=dark]{--bg:#0f2a25;--card:#173a33;--ink:#eef7f4;--line:#346056;--btn:#f4b400;--on:#173a33;--ok:#24603a;--no:#743730}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Baloo Bhaijaan 2',Tahoma,sans-serif;font-size:1.15rem;line-height:1.7}
+main{max-width:32rem;margin:auto;padding:1.2rem;text-align:center}
+.card{background:var(--card);border:3px solid var(--line);border-radius:1.2rem;padding:1.2rem}
+h1{font-size:2.2rem;margin:.3rem}h2{font-size:1.35rem}
+input,button{font:inherit;width:100%;padding:.7rem;margin-top:.7rem;border-radius:.8rem;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+input{text-align:center;cursor:text}
+.main{background:var(--btn);color:var(--on);border-color:var(--btn)}
+.ok{background:var(--ok)}.no{background:var(--no)}
+progress{width:100%;accent-color:var(--sun)}
+svg{width:9rem}
+</style>
+</head>
+<body>
+<main><div class="card" id="app"></div></main>
+<script>
+// [القسم، السؤال، الصحيح، خطأ، خطأ]
+const Q=`الأساليب|«أين حقيبتك؟» ما نوع الأسلوب؟|استفهام|تعجب|نداء
+الأساليب|«ما أجملَ السماءَ!» ما نوع الأسلوب؟|تعجب|استفهام|نهي
+الأساليب|«يا أحمدُ، اقرأ الدرس» تبدأ بأسلوب:|نداء|نفي|تعجب
+الأساليب|«لا تقطفِ الأزهار» أسلوب:|نهي|أمر|استفهام
+الأساليب|«رتّبْ غرفتك» أسلوب:|أمر|نهي|نداء
+الأساليب|«لم يتأخرْ خالد» أسلوب:|نفي|أمر|تمني
+الأساليب|«إنَّ العلمَ نورٌ» أسلوب:|توكيد|استفهام|نهي
+الأساليب|«نِعْمَ الخُلُقُ الصدقُ» أسلوب:|مدح|ذم|نداء
+الأساليب|«بِئْسَ الخُلُقُ الكذبُ» أسلوب:|ذم|مدح|تعجب
+الأساليب|«ليتَ المطرَ ينزل» أسلوب:|تمني|أمر|نفي
+الظواهر اللغوية|أي كلمة فيها لام شمسية؟|الشَّمس|القمر|الكتاب
+الظواهر اللغوية|أي كلمة فيها لام قمرية؟|البيت|النَّهر|السَّماء
+الظواهر اللغوية|أي كلمة تنتهي بتاء مربوطة؟|مدرسة|بيت|وجه
+الظواهر اللغوية|أي كلمة تنتهي بتاء مفتوحة؟|بنت|شجرة|مياه
+الظواهر اللغوية|«كتابًا» فيها تنوين:|فتح|ضم|كسر
+الظواهر اللغوية|أي كلمة فيها مد بالواو؟|عصفور|كبير|باب
+الظواهر اللغوية|أي كلمة تبدأ بهمزة قطع؟|أَكَلَ|استمعَ|ابن
+الظواهر اللغوية|أي كلمة فيها شدّة؟|معلِّم|قلم|دفتر
+الظواهر اللغوية|أي كلمة تنتهي بألف مقصورة؟|مستشفى|سماء|عصا
+القواعد النحوية|كلمة «يلعبُ» هي:|فعل|اسم|حرف
+القواعد النحوية|أيّ هذه حرف جر؟|في|هو|هذا
+القواعد النحوية|«كتبَ» فعل:|ماضٍ|مضارع|أمر
+القواعد النحوية|الفعل المضارع هو:|يرسمُ|رسمَ|ارسمْ
+القواعد النحوية|مثنى «قلم» في حالة الرفع:|قلمان|أقلام|قلمون
+القواعد النحوية|جمع «معلّم»:|معلّمون|معلّمان|معلّمة
+القواعد النحوية|اسم الإشارة المناسب: ___ طالبةٌ مجتهدة|هذه|هذا|هؤلاء
+القواعد النحوية|الاسم الموصول: جاء الولدُ ___ فاز|الذي|التي|الذين
+القواعد النحوية|الضمير المناسب: ___ نحبّ وطننا|نحن|أنا|هم
+القواعد النحوية|في «الولدُ نشيطٌ» المبتدأ هو:|الولدُ|نشيطٌ|لا يوجد
+القواعد النحوية|في «قرأَ سعدٌ القصةَ» الفاعل هو:|سعدٌ|القصةَ|قرأَ
+الأساليب|«متى تنام؟» أسلوب:|استفهام|نفي|مدح
+الأساليب|«ما أطولَ النخلةَ!» أسلوب:|تعجب|نهي|نداء
+الأساليب|«يا سارةُ، ساعدي أمك» تبدأ بأسلوب:|نداء|استفهام|ذم
+الأساليب|«لا تُسرفْ في الماء» أسلوب:|نهي|نفي|تمني
+الأساليب|«اغسلْ يديك» أسلوب:|أمر|تعجب|استفهام
+الأساليب|«ما حضرَ الغائبُ» أسلوب:|نفي|تعجب|أمر
+الأساليب|«إنَّ الصبرَ جميلٌ» أسلوب:|توكيد|نهي|نداء
+الأساليب|«نِعْمَ الصديقُ الكتابُ» أسلوب:|مدح|ذم|نفي
+الأساليب|«بِئْسَ العملُ الغشُّ» أسلوب:|ذم|مدح|أمر
+الأساليب|«ليتَ الإجازةَ طويلةٌ» أسلوب:|تمني|استفهام|توكيد
+الظواهر اللغوية|أي كلمة فيها لام شمسية؟|التِّين|الورد|الجمل
+الظواهر اللغوية|أي كلمة فيها لام قمرية؟|الباب|الرَّجل|الصَّف
+الظواهر اللغوية|أي كلمة تنتهي بتاء مربوطة؟|حديقة|صوت|مياه
+الظواهر اللغوية|أي كلمة تنتهي بتاء مفتوحة؟|زيت|وردة|كتبه
+الظواهر اللغوية|«قلمٌ» فيها تنوين:|ضم|فتح|كسر
+الظواهر اللغوية|أي كلمة فيها مد بالألف؟|كتاب|سرير|طيور
+الظواهر اللغوية|أي كلمة تبدأ بهمزة وصل؟|استخرج|أحمد|إبراهيم
+الظواهر اللغوية|أي كلمة فيها مد بالياء؟|جميل|سوق|نار
+الظواهر اللغوية|أي كلمة تنتهي بألف مقصورة؟|ليلى|دعا|هواء
+القواعد النحوية|كلمة «حديقة» هي:|اسم|فعل|حرف
+القواعد النحوية|أيّ هذه حرف عطف؟|ثمّ|من|أنت
+القواعد النحوية|«اكتبْ» فعل:|أمر|ماضٍ|مضارع
+القواعد النحوية|الفعل الماضي هو:|شربَ|يشربُ|اشربْ
+القواعد النحوية|مثنى «بنت» في حالة الرفع:|بنتان|بنات|بنتين
+القواعد النحوية|جمع «مهندسة»:|مهندسات|مهندسون|مهندستان
+القواعد النحوية|اسم الإشارة المناسب: ___ ولدٌ مؤدب|هذا|هذه|هاتان
+القواعد النحوية|الاسم الموصول: هذه البنتُ ___ فازت|التي|الذي|الذين
+القواعد النحوية|الضمير المناسب: ___ تلميذٌ نشيط|هو|هي|نحن
+القواعد النحوية|في «البيتُ واسعٌ» الخبر هو:|واسعٌ|البيتُ|لا يوجد
+القواعد النحوية|في «أكلَ الولدُ التفاحةَ» المفعول به هو:|التفاحةَ|الولدُ|أكلَ`.split('\n').map(l=>l.split('|'));
+const app=document.getElementById('app');
+let name='',i=0,score=0,parts={},order,tick,total=0,round=0;
+const mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;app.append(e);return e}
+function start(){
+ app.innerHTML='';el('h1','🏆 كأس لغتي');el('p','٣٠ سؤالًا في اللغة العربية للصف الثالث');
+ const inp=el('input','');inp.placeholder='اكتب اسمك هنا';inp.value=name;inp.setAttribute('aria-label','اسمك');
+ const go=()=>{name=inp.value.trim();if(!name){inp.placeholder='اكتب اسمك أولًا';inp.focus();return}i=score=total=0;parts={};let r=round;try{r=+localStorage.getItem('round')||r}catch(e){}order=mix(Q.slice(r*30,r*30+30));round=1-r;try{localStorage.setItem('round',round)}catch(e){}ask()};
+ inp.onkeydown=e=>{if(e.key==='Enter')go()};
+ el('button','ابدأ المسابقة','main').onclick=go;
+}
+const ar=n=>n.toLocaleString('ar-EG');
+function ask(){
+ const [cat,q,right,...wrong]=order[i];app.innerHTML='';
+ el('div',`${cat}: سؤال ${ar(i+1)} من ${ar(30)}`);
+ const p=el('progress','');p.max=30;p.value=i;el('h2',q);
+ const clock=el('h2','⏱ '+ar(30)+' ثانية'),began=Date.now();
+ const done=(o,b)=>{
+  clearInterval(tick);total+=Math.min(30,(Date.now()-began)/1000);
+  btns.forEach(x=>{x.disabled=true;if(x.textContent===right){x.className='ok';x.textContent+=' ✔'}});
+  parts[cat]=parts[cat]||[0,0];parts[cat][1]++;
+  if(o===right){score++;parts[cat][0]++}else if(b){b.className='no';b.textContent+=' ✖'}else clock.textContent='⏰ انتهى الوقت';
+  const n=el('button',i<29?'السؤال التالي':'أظهر نتيجتي','main');
+  n.onclick=()=>{++i<30?ask():end()};n.scrollIntoView({block:'nearest'});
+ };
+ const btns=mix([right,...wrong]).map(o=>{const b=el('button',o);b.onclick=()=>done(o,b);return b});
+ tick=setInterval(()=>{const left=Math.ceil(30-(Date.now()-began)/1000);if(left<=0)done(null,null);else clock.textContent='⏱ '+ar(left)+' ثانية'},250);
+}
+function cup(c){return `<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M28 10h44v24c0 30-44 30-44 0zM44 56h12v20h14v12H30V76h14z" fill="${c}"/><path d="M28 17H13c0 20 9 25 19 25M72 17h15c0 20-9 25-19 25" fill="none" stroke="${c}" stroke-width="6"/></svg>`}
+function end(){
+ const [c,title,msg]=score>=27?['#f4b400','الكأس الذهبي','ممتاز! أنت بطل اللغة العربية']:score>=22?['#9aa9b5','الكأس الفضي','رائع جدًا! اقتربت من الذهب']:score>=15?['#c47a3d','الكأس البرونزي','أحسنت! واصل التدريب']:['#4fae9b','كأس المحاولة','بداية طيبة، راجع دروسك وحاول مرة أخرى'];
+ app.innerHTML=cup(c);el('h1',title);el('h2',`${msg} يا ${name}`);
+ el('h2',`نتيجتك: ${ar(score)} من ${ar(30)}`);
+ const s=Math.round(total);
+ el('h2',`⏱ وقتك: ${ar(Math.floor(s/60))} دقيقة و${ar(s%60)} ثانية`);
+ el('div',`سرعتك: ${total/30<=8?'سريع كالبرق ⚡':total/30<=15?'سرعة ممتازة':'متأنٍّ، تدرّب لتصبح أسرع'}`);
+ for(const k in parts)el('div',`${k}: ${ar(parts[k][0])} من ${ar(parts[k][1])}`);
+ el('button','العب مرة أخرى','main').onclick=start;
+}
+start();
+</script>
+</body>
+</html>
